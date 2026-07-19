@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore 30 registration, tax, compliance and advisory services from Alpha Tax Consultants.">
+  <meta name="theme-color" content="#0b2b63">
+  <title>All Services | Alpha Tax Consultants</title>
+  <style>
+    :root {
+      --accent: #16813d;
+      --accent-dark: #0b2b63;
+      --accent-warm: #e9b949;
+      --ink: #10233f;
+      --muted: #5f6f85;
+      --surface: #ffffff;
+      --soft: #f4f8fb;
+      --line: #dfe8f0;
+      --shadow: 0 22px 55px rgba(11, 43, 99, .13);
+      --radius: 24px;
+      --mouse-x: 0;
+      --mouse-y: 0;
+      --scroll-depth: 0;
+      --card-shadow-x: 0;
+      --card-shadow-y: 18;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--surface);
+      line-height: 1.6;
+    }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .container { width: min(1160px, calc(100% - 36px)); margin-inline: auto; }
+    .skip-link { position: fixed; left: 16px; top: -70px; z-index: 999; padding: 10px 14px; border-radius: 10px; background: #fff; box-shadow: var(--shadow); }
+    .skip-link:focus { top: 16px; }
+
+    .topbar { background: var(--accent-dark); color: #fff; font-size: 13px; }
+    .topbar-inner { min-height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .topbar a { opacity: .92; }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      border-bottom: 1px solid rgba(223,232,240,.8);
+      background: rgba(255,255,255,.9);
+      backdrop-filter: blur(16px);
+    }
+    .nav-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: -.02em; }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      box-shadow: 0 12px 24px rgba(22,129,61,.25);
+    }
+    .brand small { display: block; margin-top: -3px; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 750; }
+    .nav-links a:not(.nav-cta) { position: relative; }
+    .nav-links a:not(.nav-cta)::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -7px; height: 2px; border-radius: 99px; background: var(--accent); transition: right .2s ease; }
+    .nav-links a:not(.nav-cta):hover::after { right: 0; }
+    .nav-cta { min-height: 44px; padding: 0 18px; border-radius: 13px; display: inline-flex; align-items: center; color: #fff; background: linear-gradient(135deg,var(--accent),#0f6a38); box-shadow: 0 12px 25px rgba(22,129,61,.22); }
+    .menu-button { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 13px; background: #fff; color: var(--accent-dark); cursor: pointer; }
+
+    .hero {
+      position: relative;
+      min-height: 710px;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(circle at 83% 15%, rgba(233,185,73,.18), transparent 26%),
+        radial-gradient(circle at 22% 78%, rgba(22,129,61,.13), transparent 28%),
+        linear-gradient(145deg, #f7fbff 0%, #eef7f1 54%, #f8fbff 100%);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+      opacity: .42;
+      background-image:
+        linear-gradient(rgba(11,43,99,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(11,43,99,.055) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 94%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 39%;
+      right: -9%;
+      bottom: -28%;
+      height: 66%;
+      z-index: -2;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at center, rgba(11,43,99,.13), transparent 63%),
+        repeating-radial-gradient(ellipse at center, rgba(22,129,61,.08) 0 1px, transparent 1px 35px);
+      transform: perspective(900px) rotateX(68deg) translateY(calc(var(--scroll-depth) * 28px));
+      filter: blur(.1px);
+      opacity: .68;
+      pointer-events: none;
+    }
+    .hero-depth-layers { position:absolute; inset:0; z-index:-1; pointer-events:none; perspective:1200px; transform-style:preserve-3d; }
+    .depth-orb, .depth-ring, .depth-panel { position:absolute; display:block; transform-style:preserve-3d; will-change:transform; }
+    .depth-orb { border-radius:50%; background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.98),rgba(255,255,255,.28) 30%,rgba(22,129,61,.22) 62%,rgba(11,43,99,.15)); border:1px solid rgba(255,255,255,.8); box-shadow:inset -18px -20px 35px rgba(11,43,99,.16),0 25px 48px rgba(11,43,99,.12); backdrop-filter:blur(5px); }
+    .depth-orb.a { width:74px;height:74px;right:8%;top:16%;transform:translate3d(calc(var(--mouse-x) * -20px),calc(var(--mouse-y) * -16px),80px);animation:orbFloat 6s ease-in-out infinite; }
+    .depth-orb.b { width:42px;height:42px;right:39%;bottom:18%;transform:translate3d(calc(var(--mouse-x) * 14px),calc(var(--mouse-y) * 10px),45px);animation:orbFloat 5.2s ease-in-out -2s infinite; }
+    .depth-orb.c { width:26px;height:26px;right:26%;top:13%;background:radial-gradient(circle at 30% 25%,#fff,#f2d581 42%,#e9b949 72%,#a87d19);transform:translate3d(calc(var(--mouse-x) * 23px),calc(var(--mouse-y) * 18px),100px);animation:orbFloat 4.8s ease-in-out -1s infinite; }
+    .depth-ring { width:150px;height:150px;border:2px solid rgba(233,185,73,.42);border-radius:50%;right:2%;bottom:20%;box-shadow:0 0 30px rgba(233,185,73,.18),inset 0 0 24px rgba(233,185,73,.12);transform:translate3d(calc(var(--mouse-x) * -9px),calc(var(--mouse-y) * -8px),20px) rotateX(68deg) rotateZ(24deg);animation:ringTurn 14s linear infinite; }
+    .depth-panel { width:145px;height:92px;right:36%;top:17%;border:1px solid rgba(255,255,255,.85);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.48),rgba(255,255,255,.1));box-shadow:0 24px 50px rgba(11,43,99,.12);backdrop-filter:blur(12px);transform:translate3d(calc(var(--mouse-x) * 12px),calc(var(--mouse-y) * 9px),-40px) rotateY(-20deg) rotateX(10deg);animation:panelFloat 7s ease-in-out infinite; }
+    .depth-panel::before,.depth-panel::after { content:"";position:absolute;left:18px;right:18px;height:7px;border-radius:99px;background:rgba(11,43,99,.14); }
+    .depth-panel::before { top:25px;box-shadow:0 19px 0 rgba(22,129,61,.14),0 38px 0 rgba(11,43,99,.09); }
+    .depth-panel::after { width:38px;right:auto;top:13px;background:var(--accent); }
+    @keyframes orbFloat { 0%,100%{margin-top:-7px;rotate:-2deg}50%{margin-top:12px;rotate:3deg} }
+    @keyframes ringTurn { to{rotate:360deg} }
+    @keyframes panelFloat { 0%,100%{margin-top:-8px}50%{margin-top:10px} }
+    .hero-glow {
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: .18;
+      pointer-events: none;
+      z-index: -2;
+    }
+    .hero-glow.one { right: 2%; top: 9%; background: var(--accent-dark); transform: translate(calc(var(--mouse-x) * -8px), calc(var(--mouse-y) * -8px)); }
+    .hero-glow.two { left: 24%; bottom: -27%; background: var(--accent); transform: translate(calc(var(--mouse-x) * 5px), calc(var(--mouse-y) * 5px)); }
+
+    #hero3d { position: absolute; inset: 0 0 0 43%; z-index: -1; width: 57%; height: 100%; pointer-events: none; }
+    #hero3d canvas { width: 100% !important; height: 100% !important; display: block; }
+    .hero-fallback { position: absolute; inset: 8% 2% 4% 48%; z-index: -1; display: grid; place-items: center; pointer-events: none; }
+    .fallback-doc {
+      position: absolute;
+      width: 180px;
+      aspect-ratio: .76;
+      padding: 19px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.85);
+      background: rgba(255,255,255,.84);
+      box-shadow: 0 25px 65px rgba(11,43,99,.18);
+      backdrop-filter: blur(10px);
+      animation: floatDoc 5.5s ease-in-out infinite;
+    }
+    .fallback-doc:nth-child(1) { transform: translate(-110px,-90px) rotate(-10deg); }
+    .fallback-doc:nth-child(2) { transform: translate(115px,-20px) rotate(11deg); animation-delay: -1.8s; }
+    .fallback-doc:nth-child(3) { transform: translate(-15px,130px) rotate(-2deg); animation-delay: -3.1s; }
+    .fallback-doc::before { content: ""; display: block; width: 42%; height: 9px; margin-bottom: 18px; border-radius: 99px; background: var(--accent); }
+    .fallback-doc::after { content: ""; display: block; height: 112px; border-radius: 12px; background: repeating-linear-gradient(to bottom, rgba(11,43,99,.12) 0 7px, transparent 7px 18px); }
+    @keyframes floatDoc { 0%,100% { margin-top: -8px; } 50% { margin-top: 13px; } }
+    .three-ready .hero-fallback { display: none; }
+
+    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 650px) 1fr; align-items: center; min-height: 710px; padding: 78px 0 90px; }
+    .hero-copy { max-width: 670px; transform:translate3d(calc(var(--mouse-x) * -3px),calc(var(--mouse-y) * -2px),0); transition:transform .15s linear; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-size: 13px; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 34px; height: 3px; border-radius: 99px; background: var(--accent-warm); }
+    h1 { margin: 18px 0; max-width: 760px; font-size: clamp(46px, 6vw, 78px); line-height: 1.01; letter-spacing: -.06em; }
+    .hero-copy > p { max-width: 670px; margin: 0; color: var(--muted); font-size: 18px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .btn { min-height: 50px; padding: 0 22px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid transparent; font-weight: 850; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: #fff; background: linear-gradient(135deg,var(--accent),#0d6b35); box-shadow: 0 15px 30px rgba(22,129,61,.24); }
+    .btn-secondary { background: rgba(255,255,255,.83); border-color: var(--line); color: var(--accent-dark); backdrop-filter: blur(10px); }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 26px; color: #45566d; font-size: 13px; font-weight: 700; }
+    .trust-row span { display: inline-flex; align-items: center; gap: 7px; }
+    .trust-row i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--accent); font-style: normal; font-size: 12px; }
+
+    .hero-stat {
+      position: absolute;
+      right: 2%;
+      bottom: 46px;
+      z-index: 4;
+      min-width: 215px;
+      padding: 17px 20px;
+      border: 1px solid rgba(255,255,255,.88);
+      border-radius: 20px;
+      background: rgba(255,255,255,.76);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      transform: perspective(800px) translate3d(calc(var(--mouse-x) * -10px), calc(var(--mouse-y) * -10px), 45px) rotateX(calc(var(--mouse-y) * -2deg)) rotateY(calc(var(--mouse-x) * 3deg));
+      transform-style: preserve-3d;
+      animation: statFloat 5.4s ease-in-out infinite;
+    }
+    .hero-stat::before { content:"";position:absolute;inset:7px;border-radius:14px;border:1px solid rgba(255,255,255,.72);transform:translateZ(-12px);pointer-events:none; }
+    @keyframes statFloat { 0%,100%{margin-bottom:0}50%{margin-bottom:9px} }
+    .hero-stat b { display: block; color: var(--accent-dark); font-size: 26px; line-height: 1; }
+    .hero-stat span { color: var(--muted); font-size: 12px; font-weight: 700; }
+
+    .services-scene { position:absolute;inset:0;overflow:hidden;pointer-events:none;perspective:1000px; }
+    .services-shape { position:absolute;border-radius:24px;opacity:.6;transform-style:preserve-3d; }
+    .services-shape.one { width:150px;height:150px;right:-68px;top:17%;border:24px solid rgba(22,129,61,.065);transform:rotateX(58deg) rotateZ(35deg); }
+    .services-shape.two { width:82px;height:82px;left:-32px;top:51%;background:linear-gradient(145deg,rgba(11,43,99,.06),rgba(22,129,61,.08));border:1px solid rgba(11,43,99,.06);box-shadow:0 25px 45px rgba(11,43,99,.08);transform:rotateX(22deg) rotateY(35deg) rotateZ(-18deg); }
+    .services-shape.three { width:220px;height:70px;right:4%;bottom:8%;border:1px solid rgba(233,185,73,.18);background:linear-gradient(135deg,rgba(233,185,73,.08),rgba(255,255,255,.08));transform:rotateY(-28deg) rotateX(14deg) rotateZ(-8deg); }
+    .services-section { position: relative; padding: 92px 0; background: #fff; overflow:hidden; }
+
+    .services-section::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 130px; background: linear-gradient(to bottom, rgba(244,248,251,.68), transparent); pointer-events: none; }
+    .section-head { position: relative; z-index: 1; display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 34px; }
+    .section-head h2 { margin: 8px 0 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -.04em; }
+    .section-head p { max-width: 540px; margin: 0; color: var(--muted); }
+
+    .service-tools { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(250px,1fr) auto; align-items: center; gap: 18px; margin-bottom: 28px; }
+    .search-box { position: relative; }
+    .search-box svg { position: absolute; left: 18px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--accent); }
+    .search-box input { width: 100%; height: 56px; padding: 0 18px 0 52px; border: 1px solid var(--line); border-radius: 17px; outline: none; color: var(--ink); background: var(--soft); transition: border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+    .search-box input:focus { border-color: rgba(22,129,61,.5); background: #fff; box-shadow: 0 0 0 4px rgba(22,129,61,.09); }
+    .service-count { min-height: 48px; padding: 0 18px; border-radius: 14px; display: inline-flex; align-items: center; color: var(--accent-dark); background: #eaf1f8; font-size: 13px; font-weight: 850; }
+
+    .grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; perspective: 1800px; perspective-origin: 50% 35%; }
+    .service-card {
+      --rx: 0deg;
+      --ry: 0deg;
+      --lift: 0px;
+      --sx: 0px;
+      --sy: 18px;
+      --scale: 1;
+      position: relative;
+      min-height: 238px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 23px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      color: inherit;
+      background:
+        radial-gradient(circle at var(--shine-x,85%) var(--shine-y,15%), rgba(255,255,255,.95), transparent 32%),
+        linear-gradient(145deg,#fff,#f9fbfd);
+      box-shadow: var(--sx) var(--sy) 38px rgba(11,43,99,.13), 0 4px 0 rgba(11,43,99,.035);
+      transform: translate3d(0,var(--lift),0) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--scale));
+      transform-style: preserve-3d;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, opacity .45s ease;
+      will-change: transform;
+    }
+    .service-card::before {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      right: -78px;
+      top: -85px;
+      border-radius: 50%;
+      border: 34px solid rgba(22,129,61,.06);
+      transform: translateZ(-28px) rotateX(10deg) rotateY(-10deg);
+    }
+    .service-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(120deg,transparent 25%,rgba(255,255,255,.65) 45%,transparent 64%);
+      transform: translateX(-125%);
+      transition: transform .65s ease;
+    }
+    .service-card:hover { --lift: -13px; --scale:1.012; border-color: rgba(22,129,61,.36); box-shadow:var(--sx) calc(var(--sy) + 15px) 62px rgba(11,43,99,.21),0 10px 0 rgba(11,43,99,.025); }
+    .service-card:hover::after { transform: translateX(125%); }
+    .service-card.hidden { display: none; }
+    .service-card.reveal { opacity: 0; transform: translateY(30px) rotateX(5deg); }
+    .service-card.reveal.visible { opacity: 1; transform: translateY(0) rotateX(0); }
+
+    .card-depth-layer { position:absolute;inset:9px;border-radius:18px;border:1px solid rgba(255,255,255,.72);box-shadow:inset 0 0 0 1px rgba(11,43,99,.025);transform:translateZ(-16px);pointer-events:none; }
+    .card-orbit { position:absolute;width:72px;height:72px;right:15px;bottom:13px;border:1px solid rgba(233,185,73,.28);border-radius:50%;transform:translateZ(35px) rotateX(66deg) rotateZ(18deg);box-shadow:0 0 18px rgba(233,185,73,.12);pointer-events:none;transition:transform .35s ease,border-color .35s ease; }
+    .card-orbit::before { content:"";position:absolute;width:10px;height:10px;border-radius:50%;left:7px;top:7px;background:var(--accent-warm);box-shadow:0 5px 12px rgba(233,185,73,.35); }
+    .service-card:hover .card-orbit { transform:translateZ(54px) rotateX(66deg) rotateZ(48deg) scale(1.08);border-color:rgba(233,185,73,.5); }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; transform: translateZ(38px); }
+
+    .number { width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg,var(--accent),var(--accent-dark)); box-shadow: 0 12px 22px rgba(11,43,99,.18); font-size: 13px; font-weight: 900; transform:translateZ(14px); transition:transform .3s ease,box-shadow .3s ease; }
+    .service-card:hover .number { transform:translateZ(32px) rotateX(8deg) rotateY(-9deg) scale(1.08); box-shadow:0 19px 32px rgba(11,43,99,.28); }
+    .arrow { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--accent-dark); background: #edf3f8; transition: transform .22s ease, background .22s ease, color .22s ease; }
+    .service-card:hover .arrow { transform: translate3d(3px,-3px,28px) rotateZ(6deg); color: #fff; background: var(--accent); }
+    .service-card small { display: block; margin-top: auto; padding-top: 28px; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; font-weight: 850; transform: translateZ(30px); }
+    .service-card h3 { margin: 6px 0 9px; font-size: 20px; line-height: 1.25; letter-spacing: -.02em; transform: translateZ(38px); }
+    .service-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; transform: translateZ(24px); }
+    .no-results { display: none; grid-column: 1/-1; padding: 45px; text-align: center; border: 1px dashed var(--line); border-radius: 23px; color: var(--muted); background: var(--soft); }
+    .no-results.show { display: block; }
+
+    .cta { padding: 0 0 92px; }
+    .cta-card { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; padding: 44px; border-radius: 30px; color: #fff; background: linear-gradient(130deg,var(--accent-dark),#0d6538); box-shadow: var(--shadow); }
+    .cta-card::after { content: ""; position: absolute; width: 300px; height: 300px; right: -120px; top: -160px; border-radius: 50%; border: 70px solid rgba(255,255,255,.07); }
+    .cta-card h2 { margin: 0 0 8px; font-size: 36px; line-height: 1.15; }
+    .cta-card p { margin: 0; color: rgba(255,255,255,.74); }
+    .cta-card .btn { position: relative; z-index: 1; color: var(--accent-dark); background: #fff; }
+
+    footer { padding: 44px 0 28px; color: rgba(255,255,255,.78); background: #071a35; }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr .7fr .7fr; gap: 40px; }
+    .footer-grid h3, .footer-grid h4 { margin-top: 0; color: #fff; }
+    .footer-grid p, .footer-grid a { font-size: 13px; }
+    .footer-links { display: grid; gap: 9px; }
+    .copyright { margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.1); display: flex; justify-content: space-between; gap: 20px; font-size: 12px; }
+    .whatsapp { position: fixed; right: 22px; bottom: 22px; z-index: 70; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: #20b55a; box-shadow: 0 14px 28px rgba(32,181,90,.35); font-weight: 900; }
+
+    @media (max-width: 1040px) {
+      #hero3d { left: 35%; width: 65%; opacity: .75; }
+      .hero-grid { grid-template-columns: minmax(0,620px) 1fr; }
+      .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .hero-copy { padding-right: 30px; }
+    }
+    @media (max-width: 820px) {
+      .topbar { display: none; }
+      .nav-inner { height: 68px; }
+      .menu-button { display: grid; place-items: center; }
+      .nav-links { position: fixed; inset: 68px 0 auto 0; padding: 22px; display: grid; gap: 0; background: #fff; border-bottom: 1px solid var(--line); transform: translateY(-130%); transition: transform .25s ease; box-shadow: var(--shadow); }
+      .nav-links.open { transform: translateY(0); }
+      .nav-links a { padding: 13px 6px; border-bottom: 1px solid var(--line); }
+      .nav-cta { margin-top: 12px; justify-content: center; border-bottom: 0 !important; }
+      .hero, .hero-grid { min-height: 780px; }
+      .hero-grid { display: block; padding-top: 72px; }
+      .hero-copy { max-width: 650px; padding-right: 0; }
+      #hero3d { inset: auto 0 0 25%; width: 75%; height: 52%; opacity: .76; }
+      .hero-fallback { inset: auto -8% -3% 25%; height: 48%; }
+      .hero-stat { right: 18px; bottom: 28px; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 14px; }
+      .cta-card { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 24px,1160px); }
+      h1 { font-size: 47px; }
+      .hero-copy > p { font-size: 16px; }
+      .hero-actions .btn { width: 100%; }
+      .trust-row { gap: 10px 15px; }
+      .hero, .hero-grid { min-height: 830px; }
+      #hero3d { left: 0; width: 100%; height: 46%; opacity: .7; }
+      .hero-fallback { inset: auto 0 -3% 0; height: 45%; transform: scale(.75); }
+      .hero-stat { min-width: 175px; padding: 14px 16px; }
+      .depth-panel,.depth-ring{opacity:.45}.depth-orb.a{right:3%}.depth-orb.b{right:66%;bottom:10%}
+      .services-section { padding: 68px 0; }
+      .service-tools { grid-template-columns: 1fr; }
+      .service-count { justify-self: start; }
+      .grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 220px; }
+      .cta-card { padding: 30px 24px; }
+      .cta-card h2 { font-size: 32px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .copyright { display: block; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .service-card,.hero-copy,.hero-stat,.depth-orb,.depth-ring,.depth-panel { transform: none !important; }
+      .hero-depth-layers,.services-scene{display:none!important}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#services">Skip to services</a>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Registrations • Tax • Compliance • Advisory</span>
+      <span><a href="tel:+919876543210">+91 98765 43210</a> &nbsp; • &nbsp; <a href="mailto:hello@example.com">hello@example.com</a></span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="all-services.html" aria-label="Alpha Tax Consultants home">
+        <span class="brand-mark">A</span>
+        <span>ALPHA<small>Tax Consultants</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="#contact">Free consultation</a>
+      </nav>
+      <button class="menu-button" type="button" aria-expanded="false" aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <span class="hero-glow one"></span>
+      <span class="hero-glow two"></span>
+      <div class="hero-depth-layers" aria-hidden="true">
+        <span class="depth-orb a"></span><span class="depth-orb b"></span><span class="depth-orb c"></span>
+        <span class="depth-ring"></span><span class="depth-panel"></span>
+      </div>
+      <div id="hero3d" aria-hidden="true"></div>
+      <div class="hero-fallback" aria-hidden="true">
+        <div class="fallback-doc"></div><div class="fallback-doc"></div><div class="fallback-doc"></div>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">One trusted compliance partner</span>
+          <h1>Business services designed for confident growth.</h1>
+          <p>Explore registration, taxation, licensing, filing and compliance services through an interactive 3D experience that matches the rest of your Alpha Tax Consultants website.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#services">Explore all services →</a>
+            <a class="btn btn-secondary" href="#contact">Talk to an expert</a>
+          </div>
+          <div class="trust-row">
+            <span><i>✓</i> 30 specialist services</span>
+            <span><i>✓</i> Guided documentation</span>
+            <span><i>✓</i> Secure support</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-stat"><b>30</b><span>Registration, tax and compliance solutions</span></div>
+    </section>
+
+    <section class="services-section" id="services">
+      <div class="services-scene" aria-hidden="true"><span class="services-shape one"></span><span class="services-shape two"></span><span class="services-shape three"></span></div>
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">Choose your service</span><h2>Everything your business needs</h2></div>
+          <p>Move your cursor across the cards to experience the layered 3D interaction, or search directly for the service you need.</p>
+        </div>
+
+        <div class="service-tools">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input id="serviceSearch" type="search" placeholder="Search registration, GST, licence, filing..." aria-label="Search services">
+          </label>
+          <div class="service-count"><span id="visibleCount">30</span>&nbsp; services available</div>
+        </div>
+
+        <div class="grid" id="serviceGrid">
+          <a class="service-card reveal" href="01-iso-certification/iso-certification.html" data-search="iso certification certification standards quality"><div class="card-top"><span class="number">01</span><span class="arrow">↗</span></div><small>Certification</small><h3>ISO Certification</h3><p>Build credibility, improve internal processes and demonstrate compliance with internationally recognised management standards.</p></a>
+          <a class="service-card reveal" href="02-roc-filing-services/roc-filing-services.html" data-search="roc filing corporate compliance annual returns registrar companies"><div class="card-top"><span class="number">02</span><span class="arrow">↗</span></div><small>Corporate Compliance</small><h3>ROC Filing Services</h3><p>End-to-end company compliance support for statutory filings, annual returns and corporate changes with the Registrar of Companies.</p></a>
+          <a class="service-card reveal" href="03-tax-consultancy-home/tax-consultancy-home.html" data-search="tax consultancy website accounting advisory"><div class="card-top"><span class="number">03</span><span class="arrow">↗</span></div><small>Website Home</small><h3>Tax Consultancy Website</h3><p>A modern tax consultancy landing page for showcasing registrations, compliance, accounting and advisory services.</p></a>
+          <a class="service-card reveal" href="04-msme-registration/msme-registration.html" data-search="msme udyam registration business government schemes"><div class="card-top"><span class="number">04</span><span class="arrow">↗</span></div><small>Business Registration</small><h3>MSME / Udyam Registration</h3><p>Obtain Udyam recognition and unlock access to government schemes, finance benefits, tenders and delayed-payment protection.</p></a>
+          <a class="service-card reveal" href="05-llp-registration/llp-registration.html" data-search="llp limited liability partnership incorporation"><div class="card-top"><span class="number">05</span><span class="arrow">↗</span></div><small>Business Incorporation</small><h3>LLP Registration</h3><p>Set up a Limited Liability Partnership combining operational flexibility with limited liability protection.</p></a>
+          <a class="service-card reveal" href="06-public-limited-company/public-limited-company.html" data-search="public limited company registration incorporation fundraising"><div class="card-top"><span class="number">06</span><span class="arrow">↗</span></div><small>Business Incorporation</small><h3>Public Limited Company Registration</h3><p>Incorporate a public limited company with a robust governance structure suitable for larger-scale fundraising and expansion.</p></a>
+          <a class="service-card reveal" href="07-opc-registration/opc-registration.html" data-search="opc one person company registration solo founder"><div class="card-top"><span class="number">07</span><span class="arrow">↗</span></div><small>Business Incorporation</small><h3>OPC Company Registration</h3><p>Register a One Person Company for solo founders seeking limited liability and a formal corporate identity.</p></a>
+          <a class="service-card reveal" href="08-private-limited-company/private-limited-company.html" data-search="private limited company registration incorporation investor"><div class="card-top"><span class="number">08</span><span class="arrow">↗</span></div><small>Business Incorporation</small><h3>Private Limited Company Registration</h3><p>Launch a scalable private limited company with limited liability, structured ownership and strong investor readiness.</p></a>
+          <a class="service-card reveal" href="09-section-8-company/section-8-company.html" data-search="section 8 company nonprofit ngo charitable registration"><div class="card-top"><span class="number">09</span><span class="arrow">↗</span></div><small>Nonprofit Registration</small><h3>Section 8 Company Registration</h3><p>Establish a nonprofit company for charitable, social, educational, environmental or community-focused objectives.</p></a>
+          <a class="service-card reveal" href="10-pf-esi-registration/pf-esi-registration.html" data-search="pf esi registration epf esic labour employee"><div class="card-top"><span class="number">10</span><span class="arrow">↗</span></div><small>Labour Compliance</small><h3>PF &amp; ESI Registration</h3><p>Register your establishment under EPF and ESIC to support employee welfare and maintain labour-law compliance.</p></a>
+          <a class="service-card reveal" href="11-trust-registration/trust-registration.html" data-search="trust registration charitable private nonprofit"><div class="card-top"><span class="number">11</span><span class="arrow">↗</span></div><small>Nonprofit Registration</small><h3>Trust Registration</h3><p>Create a legally recognised charitable or private trust with clear objectives, trusteeship and governance documentation.</p></a>
+          <a class="service-card reveal" href="12-income-tax-filing/income-tax-filing.html" data-search="income tax filing itr return salaried professional business"><div class="card-top"><span class="number">12</span><span class="arrow">↗</span></div><small>Tax Filing</small><h3>Income Tax Filing</h3><p>Accurate income-tax return preparation for salaried individuals, professionals, businesses and other taxpayers.</p></a>
+          <a class="service-card reveal" href="13-professional-tax-registration/professional-tax-registration.html" data-search="professional tax registration employer professional"><div class="card-top"><span class="number">13</span><span class="arrow">↗</span></div><small>Tax Registration</small><h3>Professional Tax Registration</h3><p>Obtain professional tax registration and enrolment for employers, professionals and business entities where applicable.</p></a>
+          <a class="service-card reveal" href="14-shop-establishment-license/shop-establishment-license.html" data-search="shop establishment license licence office commercial"><div class="card-top"><span class="number">14</span><span class="arrow">↗</span></div><small>Business Licence</small><h3>Shop &amp; Establishment License</h3><p>Register your shop, office or commercial establishment under the applicable state Shops and Establishments law.</p></a>
+          <a class="service-card reveal" href="15-80g-12a-registration/80g-12a-registration.html" data-search="80g 12a registration nonprofit tax exemption donor deduction"><div class="card-top"><span class="number">15</span><span class="arrow">↗</span></div><small>Nonprofit Tax</small><h3>80G &amp; 12A Registration</h3><p>Tax-exemption and donor-deduction registration support for eligible charitable trusts, societies and Section 8 companies.</p></a>
+          <a class="service-card reveal" href="16-gst-registration/gst-registration.html" data-search="gst registration tax proprietor firm llp company"><div class="card-top"><span class="number">16</span><span class="arrow">↗</span></div><small>Tax Registration</small><h3>GST Registration</h3><p>End-to-end GST registration support for proprietors, firms, LLPs, companies and other eligible entities.</p></a>
+          <a class="service-card reveal" href="17-partnership-firm/partnership-firm.html" data-search="partnership firm registration deed profit sharing"><div class="card-top"><span class="number">17</span><span class="arrow">↗</span></div><small>Business Registration</small><h3>Partnership Firm Registration</h3><p>Form a partnership firm with a clearly drafted deed, defined responsibilities and structured profit-sharing.</p></a>
+          <a class="service-card reveal" href="18-fssai-registration/fssai-registration.html" data-search="fssai food licence registration central state basic"><div class="card-top"><span class="number">18</span><span class="arrow">↗</span></div><small>Food Licence</small><h3>FSSAI Registration</h3><p>Obtain the suitable FSSAI basic registration, state licence or central licence for your food business.</p></a>
+          <a class="service-card reveal" href="19-firm-registration/firm-registration.html" data-search="registered firm registration registrar partnership legal"><div class="card-top"><span class="number">19</span><span class="arrow">↗</span></div><small>Business Registration</small><h3>Registered Firm Registration</h3><p>Register your partnership firm with the Registrar of Firms for stronger legal evidence and operational credibility.</p></a>
+          <a class="service-card reveal" href="20-lei-registration/lei-registration.html" data-search="lei legal entity identifier registration renewal financial"><div class="card-top"><span class="number">20</span><span class="arrow">↗</span></div><small>Financial Compliance</small><h3>LEI Registration</h3><p>Obtain or renew a Legal Entity Identifier for eligible entities participating in regulated financial transactions.</p></a>
+          <a class="service-card reveal" href="21-darpan-registration/darpan-registration.html" data-search="ngo darpan registration unique id government schemes"><div class="card-top"><span class="number">21</span><span class="arrow">↗</span></div><small>Nonprofit Registration</small><h3>NGO DARPAN Registration</h3><p>Register eligible NGOs on the NGO DARPAN portal to obtain a unique ID and improve access to government schemes.</p></a>
+          <a class="service-card reveal" href="22-sole-proprietorship/sole-proprietorship.html" data-search="sole proprietorship registration business tax msme local"><div class="card-top"><span class="number">22</span><span class="arrow">↗</span></div><small>Business Registration</small><h3>Sole Proprietorship Registration</h3><p>Set up a sole proprietorship using the appropriate tax, MSME and local registrations for your activity.</p></a>
+          <a class="service-card reveal" href="23-import-export-registration/import-export-registration.html" data-search="import export registration iec importer exporter code"><div class="card-top"><span class="number">23</span><span class="arrow">↗</span></div><small>Trade Registration</small><h3>Import &amp; Export Registration</h3><p>Get an Importer Exporter Code and related registrations for legally importing or exporting goods and services.</p></a>
+          <a class="service-card reveal" href="24-trademark-registration/trademark-registration.html" data-search="trademark registration brand name logo intellectual property"><div class="card-top"><span class="number">24</span><span class="arrow">↗</span></div><small>Intellectual Property</small><h3>Trademark Registration</h3><p>Search, file and protect your brand name, logo, tagline or other distinctive identity under trademark law.</p></a>
+          <a class="service-card reveal" href="25-apeda-registration/apeda-registration.html" data-search="apeda registration agricultural processed food exporter rcmc"><div class="card-top"><span class="number">25</span><span class="arrow">↗</span></div><small>Export Registration</small><h3>APEDA Registration</h3><p>Register eligible agricultural and processed food exporters with APEDA and obtain the Registration-Cum-Membership Certificate.</p></a>
+          <a class="service-card reveal" href="26-trade-licence/trade-licence.html" data-search="trade licence license municipal commercial business"><div class="card-top"><span class="number">26</span><span class="arrow">↗</span></div><small>Business Licence</small><h3>Trade Licence Registration</h3><p>Obtain the municipal trade licence required to operate specified commercial activities from your business premises.</p></a>
+          <a class="service-card reveal" href="27-digital-signature/digital-signature.html" data-search="digital signature certificate dsc mca gst tender"><div class="card-top"><span class="number">27</span><span class="arrow">↗</span></div><small>Digital Compliance</small><h3>Digital Signature Certificate</h3><p>Get a legally recognised Digital Signature Certificate for MCA, GST, income tax, tenders and other online filings.</p></a>
+          <a class="service-card reveal" href="28-spice-board-licence/spice-board-licence.html" data-search="spice board licence registration exporter"><div class="card-top"><span class="number">28</span><span class="arrow">↗</span></div><small>Export Licence</small><h3>Spice Board Licence Registration</h3><p>Register eligible spice exporters and obtain the required Spice Board registration for export activities.</p></a>
+          <a class="service-card reveal" href="29-pf-esi-filing/pf-esi-filing.html" data-search="pf esi filing epf esic monthly payroll challan"><div class="card-top"><span class="number">29</span><span class="arrow">↗</span></div><small>Labour Filing</small><h3>PF &amp; ESI Filing Services</h3><p>Monthly EPF and ESIC payroll compliance, challan preparation, return filing and employee record support.</p></a>
+          <a class="service-card reveal" href="30-gst-filing/gst-filing.html" data-search="gst filing return reconciliation composition taxpayer"><div class="card-top"><span class="number">30</span><span class="arrow">↗</span></div><small>Tax Filing</small><h3>GST Filing Services</h3><p>Complete GST return filing, reconciliation and compliance support for regular, composition and eligible taxpayers.</p></a>
+          <div class="no-results" id="noResults"><strong>No matching service found.</strong><br>Try a different keyword such as GST, company, licence or filing.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="container">
+        <div class="cta-card">
+          <div><h2>Not sure which service fits your requirement?</h2><p>Speak with our team and get clear guidance before you begin.</p></div>
+          <a class="btn" href="tel:+919876543210">Request a callback →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><h3>Alpha Tax Consultants</h3><p>Responsive registration, tax, licensing and compliance support for growing businesses.</p></div>
+        <div><h4>Quick links</h4><div class="footer-links"><a href="#home">Home</a><a href="#services">Services</a><a href="#contact">Contact</a></div></div>
+        <div><h4>Contact</h4><div class="footer-links"><a href="tel:+919876543210">+91 98765 43210</a><a href="mailto:hello@example.com">hello@example.com</a></div></div>
+      </div>
+      <div class="copyright"><span>© <span id="year"></span> Alpha Tax Consultants.</span><span>Replace the sample contact details before publishing.</span></div>
+    </div>
+  </footer>
+  <a class="whatsapp" href="https://wa.me/919876543210" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WA</a>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.166.1/build/three.min.js"></script>
+  <script>
+    (() => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const root = document.documentElement;
+      const menuButton = document.querySelector('.menu-button');
+      const nav = document.querySelector('.nav-links');
+      const cards = [...document.querySelectorAll('.service-card')];
+      const search = document.getElementById('serviceSearch');
+      const visibleCount = document.getElementById('visibleCount');
+      const noResults = document.getElementById('noResults');
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      menuButton.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        menuButton.setAttribute('aria-expanded', String(open));
+        menuButton.textContent = open ? '✕' : '☰';
+        document.body.classList.toggle('menu-open', open);
+      });
+      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.textContent = '☰';
+        document.body.classList.remove('menu-open');
+      }));
+
+      window.addEventListener('pointermove', event => {
+        const x = (event.clientX / window.innerWidth - .5) * 2;
+        const y = (event.clientY / window.innerHeight - .5) * 2;
+        root.style.setProperty('--mouse-x', x.toFixed(3));
+        root.style.setProperty('--mouse-y', y.toFixed(3));
+      }, { passive: true });
+      const syncScrollDepth = () => {
+        const hero = document.querySelector('.hero');
+        const depth = Math.min(Math.max(window.scrollY / Math.max(hero.offsetHeight,1),0),1);
+        root.style.setProperty('--scroll-depth', depth.toFixed(3));
+      };
+      window.addEventListener('scroll', syncScrollDepth, { passive:true });
+      syncScrollDepth();
+
+      cards.forEach(card => {
+        if (!card.querySelector('.card-depth-layer')) {
+          card.insertAdjacentHTML('afterbegin','<span class="card-depth-layer" aria-hidden="true"></span><span class="card-orbit" aria-hidden="true"></span>');
+        }
+      });
+
+      if (!reducedMotion && matchMedia('(hover:hover)').matches) {
+        cards.forEach(card => {
+          if (!card.querySelector('.card-depth-layer')) {
+            card.insertAdjacentHTML('afterbegin','<span class="card-depth-layer" aria-hidden="true"></span><span class="card-orbit" aria-hidden="true"></span>');
+          }
+          card.addEventListener('pointermove', event => {
+            const rect = card.getBoundingClientRect();
+            const px = (event.clientX - rect.left) / rect.width;
+            const py = (event.clientY - rect.top) / rect.height;
+            card.style.setProperty('--ry', `${(px - .5) * 15}deg`);
+            card.style.setProperty('--rx', `${(.5 - py) * 13}deg`);
+            card.style.setProperty('--shine-x', `${px * 100}%`);
+            card.style.setProperty('--shine-y', `${py * 100}%`);
+            card.style.setProperty('--sx', `${(px - .5) * -24}px`);
+            card.style.setProperty('--sy', `${18 + py * 16}px`);
+          });
+          card.addEventListener('pointerleave', () => {
+            card.style.setProperty('--ry', '0deg');
+            card.style.setProperty('--rx', '0deg');
+            card.style.setProperty('--shine-x', '85%');
+            card.style.setProperty('--shine-y', '15%');
+            card.style.setProperty('--sx', '0px');
+            card.style.setProperty('--sy', '18px');
+          });
+        });
+      }
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .12 });
+      cards.forEach((card, index) => {
+        card.style.transitionDelay = `${Math.min(index % 6, 5) * 55}ms`;
+        observer.observe(card);
+      });
+
+      search.addEventListener('input', () => {
+        const term = search.value.trim().toLowerCase();
+        let count = 0;
+        cards.forEach(card => {
+          const match = !term || card.dataset.search.includes(term) || card.textContent.toLowerCase().includes(term);
+          card.classList.toggle('hidden', !match);
+          if (match) count++;
+        });
+        visibleCount.textContent = count;
+        noResults.classList.toggle('show', count === 0);
+      });
+
+      function createDocumentTexture(type, accent, title) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 560;
+        canvas.height = 760;
+        const ctx = canvas.getContext('2d');
+        const radius = 42;
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.roundRect(8,8,544,744,radius);
+        ctx.fill();
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = '#e1e9f0';
+        ctx.stroke();
+
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.roundRect(42,42,476,112,28);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 38px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText(title, 280, 112);
+
+        if (type === 'certificate') {
+          ctx.strokeStyle = '#e9b949';
+          ctx.lineWidth = 6;
+          ctx.strokeRect(63,190,434,430);
+          ctx.fillStyle = '#0b2b63';
+          ctx.font = '800 30px Arial';
+          ctx.fillText('CERTIFICATE',280,260);
+          ctx.fillStyle = '#64748b';
+          ctx.font = '20px Arial';
+          ctx.fillText('OF REGISTRATION',280,303);
+          ctx.strokeStyle = '#d7e1ea';
+          ctx.lineWidth = 5;
+          for (let y=365; y<520; y+=52) {
+            ctx.beginPath(); ctx.moveTo(115,y); ctx.lineTo(445,y); ctx.stroke();
+          }
+          ctx.fillStyle = '#16813d';
+          ctx.beginPath(); ctx.arc(280,600,62,0,Math.PI*2); ctx.fill();
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(280,600,34,0,Math.PI*2); ctx.stroke();
+        } else {
+          ctx.fillStyle = '#10233f';
+          ctx.font = '800 27px Arial';
+          ctx.textAlign = 'left';
+          ctx.fillText('APPLICATION DOCUMENT',55,225);
+          ctx.strokeStyle = '#dbe4ec';
+          ctx.lineWidth = 7;
+          for (let y=285; y<585; y+=58) {
+            ctx.beginPath(); ctx.moveTo(58,y); ctx.lineTo(y % 116 === 53 ? 390 : 485,y); ctx.stroke();
+          }
+          ctx.fillStyle = '#eaf5ed';
+          ctx.beginPath(); ctx.roundRect(55,626,450,72,18); ctx.fill();
+          ctx.fillStyle = '#16813d';
+          ctx.font = '800 22px Arial';
+          ctx.textAlign = 'center';
+          ctx.fillText('VERIFIED • READY TO FILE',280,671);
+        }
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = 4;
+        return texture;
+      }
+
+      function initThree() {
+        if (!window.THREE || reducedMotion) return;
+        const mount = document.getElementById('hero3d');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(36, 1, .1, 100);
+        camera.position.set(0, .25, 12.6);
+
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
+        renderer.setClearColor(0x000000, 0);
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.06;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        mount.appendChild(renderer.domElement);
+        document.documentElement.classList.add('three-ready');
+
+        scene.add(new THREE.HemisphereLight(0xffffff, 0xb8c8d9, 2.25));
+        const key = new THREE.DirectionalLight(0xffffff, 4.8);
+        key.position.set(4.8,7.2,8.5);
+        key.castShadow = true;
+        key.shadow.mapSize.set(1024,1024);
+        key.shadow.camera.left = -9; key.shadow.camera.right = 9; key.shadow.camera.top = 9; key.shadow.camera.bottom = -9;
+        scene.add(key);
+        const green = new THREE.PointLight(0x16813d, 34, 23, 1.8);
+        green.position.set(-4.5,-1.5,5.2);
+        scene.add(green);
+        const blue = new THREE.PointLight(0x0b2b63, 29, 22, 1.7);
+        blue.position.set(4.8,3.2,4.5);
+        scene.add(blue);
+        const gold = new THREE.PointLight(0xe9b949, 20, 15, 1.9);
+        gold.position.set(1.5,-3,4.2);
+        scene.add(gold);
+
+        const world = new THREE.Group();
+        const documentGroup = new THREE.Group();
+        world.add(documentGroup);
+        scene.add(world);
+
+        const platformMat = new THREE.MeshPhysicalMaterial({ color:0xf8fbff, roughness:.32, metalness:.12, transparent:true, opacity:.88, clearcoat:1, clearcoatRoughness:.22 });
+        const platform = new THREE.Mesh(new THREE.CylinderGeometry(4.8,5.25,.34,72), platformMat);
+        platform.position.set(.3,-3.25,-1.35);
+        platform.castShadow = true; platform.receiveShadow = true;
+        world.add(platform);
+        const platformTop = new THREE.Mesh(new THREE.CylinderGeometry(4.35,4.7,.08,72),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.22,metalness:.08,transparent:true,opacity:.82,clearcoat:1}));
+        platformTop.position.set(.3,-3.04,-1.35); platformTop.receiveShadow=true; world.add(platformTop);
+        const platformRing = new THREE.Mesh(new THREE.TorusGeometry(4.75,.055,12,150),new THREE.MeshStandardMaterial({color:0xe9b949,emissive:0x6b4b00,emissiveIntensity:.18,metalness:.65,roughness:.28}));
+        platformRing.position.set(.3,-3.05,-1.35); platformRing.rotation.x=Math.PI/2; world.add(platformRing);
+
+        const floor = new THREE.Mesh(new THREE.CircleGeometry(8,96),new THREE.ShadowMaterial({color:0x0b2b63,opacity:.12}));
+        floor.rotation.x=-Math.PI/2; floor.position.set(.3,-3.43,-1.2); floor.receiveShadow=true; scene.add(floor);
+        const grid = new THREE.GridHelper(14,26,0x16813d,0x0b2b63);
+        grid.position.set(.3,-3.39,-1.25); grid.material.transparent=true; grid.material.opacity=.055; world.add(grid);
+
+        const glassBack = new THREE.Mesh(new THREE.BoxGeometry(8.7,6.4,.12),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.08,metalness:.02,transparent:true,opacity:.13,transmission:.38,thickness:.5,clearcoat:1}));
+        glassBack.position.set(.15,.15,-3.45); glassBack.rotation.y=-.08; world.add(glassBack);
+        const glassEdge = new THREE.LineSegments(new THREE.EdgesGeometry(glassBack.geometry),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.42}));
+        glassEdge.position.copy(glassBack.position); glassEdge.rotation.copy(glassBack.rotation); world.add(glassEdge);
+
+        const docGeometry = new THREE.BoxGeometry(3.25,4.35,.2,12,12,1);
+        const configurations = [
+          { x:-2.55, y:.72, z:-.15, ry:.35, rz:-.13, type:'document', color:'#0b2b63', title:'BUSINESS FILE' },
+          { x:.62, y:1.08, z:.82, ry:-.24, rz:.07, type:'certificate', color:'#16813d', title:'APPROVED' },
+          { x:3.02, y:-1.12, z:-.55, ry:-.55, rz:.14, type:'document', color:'#e9b949', title:'TAX RECORD' },
+          { x:-.88, y:-2.0, z:-1.05, ry:.2, rz:-.08, type:'certificate', color:'#0b2b63', title:'CERTIFIED' }
+        ];
+        const documents = [];
+        configurations.forEach((cfg,index) => {
+          const texture = createDocumentTexture(cfg.type, cfg.color, cfg.title);
+          const mats = [
+            new THREE.MeshPhysicalMaterial({ color:0xe2e9ef, roughness:.42, metalness:.06, clearcoat:.35 }),
+            new THREE.MeshPhysicalMaterial({ color:0xe2e9ef, roughness:.42, metalness:.06, clearcoat:.35 }),
+            new THREE.MeshStandardMaterial({ color:0xf7fafc, roughness:.48 }),
+            new THREE.MeshStandardMaterial({ color:0xf7fafc, roughness:.48 }),
+            new THREE.MeshPhysicalMaterial({ map:texture, roughness:.32, metalness:.025, clearcoat:.6, clearcoatRoughness:.25 }),
+            new THREE.MeshStandardMaterial({ color:0xf4f7f9, roughness:.6 })
+          ];
+          const holder = new THREE.Group();
+          holder.position.set(cfg.x,cfg.y,cfg.z);
+          holder.rotation.set(.055,cfg.ry,cfg.rz);
+          holder.userData = { baseY:cfg.y, baseX:cfg.x, phase:index*1.65, spin:(index%2 ? -1 : 1)*.018 };
+          const mesh = new THREE.Mesh(docGeometry,mats);
+          mesh.castShadow=true; mesh.receiveShadow=true;
+          holder.add(mesh);
+
+          const backSheet = new THREE.Mesh(new THREE.BoxGeometry(3.18,4.28,.07),new THREE.MeshStandardMaterial({color:index%2?0xdde9e2:0xdfe8f2,roughness:.55}));
+          backSheet.position.set(.12,-.12,-.16); backSheet.rotation.z=.025; backSheet.castShadow=true; holder.add(backSheet);
+          const tab = new THREE.Mesh(new THREE.BoxGeometry(.68,.34,.13),new THREE.MeshPhysicalMaterial({color:index===2?0xe9b949:(index===1?0x16813d:0x0b2b63),roughness:.3,metalness:.12,clearcoat:.7}));
+          tab.position.set(-1.1,2.23,-.02); tab.castShadow=true; holder.add(tab);
+
+          if (cfg.type === 'certificate') {
+            const seal = new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.09,48),new THREE.MeshPhysicalMaterial({color:index===1?0x16813d:0xe9b949,roughness:.25,metalness:.28,clearcoat:.9}));
+            seal.rotation.x=Math.PI/2; seal.position.set(.78,-1.15,.17); seal.castShadow=true; holder.add(seal);
+            const sealRing = new THREE.Mesh(new THREE.TorusGeometry(.23,.035,12,48),new THREE.MeshStandardMaterial({color:0xffffff,metalness:.45,roughness:.3}));
+            sealRing.position.set(.78,-1.15,.225); holder.add(sealRing);
+          } else {
+            const clip = new THREE.Mesh(new THREE.TorusGeometry(.22,.045,10,38,Math.PI*1.55),new THREE.MeshStandardMaterial({color:0xb8c5d1,metalness:.8,roughness:.2}));
+            clip.position.set(1.05,1.72,.18); clip.rotation.z=.6; holder.add(clip);
+          }
+
+          documentGroup.add(holder);
+          documents.push(holder);
+        });
+
+        const floating = new THREE.Group();
+        world.add(floating);
+        const orbMat = new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.08,metalness:.05,transparent:true,opacity:.65,transmission:.55,thickness:.6,clearcoat:1});
+        [[-4.4,2.7,-.8,.28],[4.5,2.3,-1.2,.38],[3.75,-2.15,.2,.22],[-3.7,-1.75,.4,.18]].forEach((v,i)=>{
+          const orb=new THREE.Mesh(new THREE.SphereGeometry(v[3],28,20),orbMat.clone());
+          orb.material.color.set(i===2?0xe9b949:(i===3?0x16813d:0xffffff));
+          orb.position.set(v[0],v[1],v[2]); orb.castShadow=true; orb.userData={phase:i*1.4,baseY:v[1]}; floating.add(orb);
+        });
+        const cubeMat = new THREE.MeshPhysicalMaterial({color:0x0b2b63,roughness:.24,metalness:.32,clearcoat:.9});
+        [[-4.1,.2,-1.4,.32],[4.35,.25,-.7,.26],[2.65,3.15,-1.7,.22]].forEach((v,i)=>{
+          const cube=new THREE.Mesh(new THREE.BoxGeometry(v[3],v[3],v[3]),cubeMat.clone());
+          if(i===1) cube.material.color.set(0x16813d); if(i===2) cube.material.color.set(0xe9b949);
+          cube.position.set(v[0],v[1],v[2]); cube.rotation.set(.4,.45,.2); cube.castShadow=true; cube.userData={phase:i*1.7,baseY:v[1]}; floating.add(cube);
+        });
+
+        const halo1 = new THREE.Mesh(new THREE.TorusGeometry(4.25,.035,10,160),new THREE.MeshBasicMaterial({color:0xe9b949,transparent:true,opacity:.45}));
+        halo1.rotation.set(1.22,0,-.28); halo1.position.z=-2.25; world.add(halo1);
+        const halo2 = new THREE.Mesh(new THREE.TorusGeometry(3.15,.025,10,140),new THREE.MeshBasicMaterial({color:0x16813d,transparent:true,opacity:.33}));
+        halo2.rotation.set(.72,.55,.25); halo2.position.set(.3,.25,-2.1); world.add(halo2);
+        const halo3 = new THREE.Mesh(new THREE.TorusGeometry(2.3,.022,10,120),new THREE.MeshBasicMaterial({color:0x0b2b63,transparent:true,opacity:.28}));
+        halo3.rotation.set(1.45,-.3,.1); halo3.position.set(-.4,-.2,-1.9); world.add(halo3);
+
+        const particleGeometry = new THREE.BufferGeometry();
+        const count = 165;
+        const positions = new Float32Array(count*3);
+        for (let i=0;i<count;i++) {
+          positions[i*3] = (Math.random()-.5)*13;
+          positions[i*3+1] = (Math.random()-.5)*10;
+          positions[i*3+2] = (Math.random()-.5)*8-1;
+        }
+        particleGeometry.setAttribute('position',new THREE.BufferAttribute(positions,3));
+        const particles = new THREE.Points(particleGeometry,new THREE.PointsMaterial({ color:0x16813d,size:.04,transparent:true,opacity:.42,sizeAttenuation:true }));
+        scene.add(particles);
+
+        const connectorMat = new THREE.LineBasicMaterial({color:0x0b2b63,transparent:true,opacity:.12});
+        const connectorPoints = configurations.map(c=>new THREE.Vector3(c.x,c.y,c.z-1.2));
+        connectorPoints.push(connectorPoints[0].clone());
+        const connector = new THREE.Line(new THREE.BufferGeometry().setFromPoints(connectorPoints),connectorMat);
+        world.add(connector);
+
+        let mouseX = 0, mouseY = 0, scrollDepth = 0;
+        window.addEventListener('pointermove', e => {
+          mouseX = (e.clientX/window.innerWidth-.5)*2;
+          mouseY = (e.clientY/window.innerHeight-.5)*2;
+        }, {passive:true});
+        window.addEventListener('scroll',()=>{
+          scrollDepth=Math.min(window.scrollY/Math.max(document.querySelector('.hero').offsetHeight,1),1);
+        },{passive:true});
+
+        let baseCameraZ = 12.6;
+        function resize() {
+          const rect = mount.getBoundingClientRect();
+          const width = Math.max(rect.width,1), height = Math.max(rect.height,1);
+          renderer.setSize(width,height,false);
+          camera.aspect = width/height;
+          baseCameraZ = camera.aspect < 1.12 ? 15.2 : (camera.aspect < 1.55 ? 13.8 : 12.6);
+          camera.fov = camera.aspect < 1.12 ? 44 : (camera.aspect < 1.55 ? 39 : 36);
+          camera.updateProjectionMatrix();
+        }
+        const resizeObserver = new ResizeObserver(resize);
+        resizeObserver.observe(mount);
+        resize();
+
+        const clock = new THREE.Clock();
+        let frame, running=true;
+        function animate() {
+          if(!running) return;
+          const t = clock.getElapsedTime();
+          world.rotation.y += ((mouseX*.115 + scrollDepth*.12)-world.rotation.y)*.035;
+          world.rotation.x += ((-mouseY*.07 + scrollDepth*.04)-world.rotation.x)*.035;
+          world.position.y = Math.sin(t*.42)*.09 - scrollDepth*.55;
+          world.position.x += ((mouseX*.16)-world.position.x)*.025;
+
+          documents.forEach((holder,index) => {
+            holder.position.y = holder.userData.baseY + Math.sin(t*.72 + holder.userData.phase)*.2;
+            holder.position.x = holder.userData.baseX + Math.cos(t*.37 + holder.userData.phase)*.045;
+            holder.rotation.z += holder.userData.spin*.0035;
+            holder.rotation.y += Math.sin(t*.42+index)*.00055;
+          });
+          floating.children.forEach((obj,index)=>{
+            obj.position.y=obj.userData.baseY+Math.sin(t*.9+obj.userData.phase)*.18;
+            obj.rotation.x+=.004+(index%2)*.002;
+            obj.rotation.y+=.006;
+          });
+          particles.rotation.y = t*.018 + mouseX*.025;
+          particles.rotation.x = Math.sin(t*.2)*.045;
+          halo1.rotation.z = -.28+t*.045;
+          halo2.rotation.z = .25-t*.035;
+          halo3.rotation.y = -.3+t*.03;
+          platform.rotation.y=t*.012;
+          platformRing.rotation.z=t*.035;
+          glassBack.rotation.y=-.08+mouseX*.025;
+          glassBack.rotation.x=mouseY*.012;
+          glassEdge.rotation.copy(glassBack.rotation);
+
+          camera.position.x += (mouseX*.38-camera.position.x)*.026;
+          camera.position.y += (-mouseY*.25+.25+scrollDepth*.35-camera.position.y)*.026;
+          camera.position.z += ((baseCameraZ-scrollDepth*.65)-camera.position.z)*.025;
+          camera.lookAt(.1,-.15-scrollDepth*.2,0);
+          renderer.render(scene,camera);
+          frame = requestAnimationFrame(animate);
+        }
+        animate();
+
+        document.addEventListener('visibilitychange', () => {
+          running=!document.hidden;
+          if(!running) cancelAnimationFrame(frame); else animate();
+        });
+      }
+
+      try { initThree(); } catch (error) { console.warn('3D scene could not start. CSS fallback remains active.', error); }
+    })();
+  </script>
+</body>
+</html>
